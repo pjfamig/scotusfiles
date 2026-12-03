@@ -12,7 +12,7 @@ Rails authentication generator. Deploys to Heroku.
 
 Requirements:
 
-- Ruby 4.0.9 (see `.ruby-version`; `mise install` or `rbenv install` will pick it up)
+- Ruby 4.0.10 (see `.ruby-version`; `mise install` or `rbenv install` will pick it up)
 - [Poppler](https://poppler.freedesktop.org/) for `pdftohtml`: `brew install poppler` on macOS,
   `sudo apt install poppler-utils` on Debian/Ubuntu
 - PostgreSQL running locally (`brew install postgresql@17 && brew services start postgresql@17`)
