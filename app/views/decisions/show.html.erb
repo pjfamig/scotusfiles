@@ -15,13 +15,13 @@
 <% end %>
 <%= turbo_stream_from @decision %>
 
-<div class="mx-auto max-w-7xl px-4 lg:px-8"
+<div class="mx-auto max-w-[90rem] px-4 lg:px-8"
      data-controller="reader"
      data-reader-passage-url-value="<%= decision_passage_path(@decision, "__KEY__") %>"
      data-reader-discussion-url-value="<%= decision_comments_path(@decision) %>"
      data-action="keydown.esc@window->reader#close">
 
-  <header class="pt-10">
+  <header class="border-b border-neutral-200 pt-10 pb-8 dark:border-neutral-800">
     <nav aria-label="Breadcrumb">
       <%= link_to term_listing_path(@decision.term), class: "inline-flex items-center gap-1 text-sm font-medium text-neutral-500 transition-colors duration-150 hover:text-accent-600 dark:text-neutral-400 dark:hover:text-accent-400" do %>
         <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.8 4.2a.75.75 0 0 1 0 1.06L8.06 10l4.74 4.74a.75.75 0 1 1-1.06 1.06l-5.27-5.27a.75.75 0 0 1 0-1.06l5.27-5.27a.75.75 0 0 1 1.06 0Z" clip-rule="evenodd"/></svg>
@@ -61,22 +61,27 @@
   </header>
 
   <% if @decision.imported? %>
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-3 pt-8 pb-5">
-      <% if @opinions.size > 1 %>
-        <nav class="flex flex-wrap gap-1.5" aria-label="Opinions in this decision">
-          <% @opinions.each do |opinion| %>
-            <a href="#<%= opinion.anchor %>" title="<%= [ opinion.title, opinion.byline ].compact.join(" · ") %>"
-               class="rounded-full border border-neutral-200 px-3 py-1 text-sm text-neutral-600 transition-colors duration-150 hover:border-accent-500 hover:text-neutral-950 dark:border-neutral-800 dark:text-neutral-400 dark:hover:border-accent-400 dark:hover:text-white"><%= opinion.title %></a>
-          <% end %>
-        </nav>
-      <% end %>
-      <p class="text-xs text-neutral-500 lg:ml-auto dark:text-neutral-400">
-        Click any sentence to open its discussion. Press <kbd class="rounded border border-neutral-300 bg-white px-1 font-sans dark:border-neutral-700 dark:bg-neutral-800">Esc</kbd> to close.
-      </p>
-    </div>
+    <div class="grid gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[13rem_minmax(0,1fr)_23rem]">
+      <nav class="hidden xl:block" aria-label="Opinions in this decision">
+        <div class="sticky top-24">
+          <p class="text-xs font-semibold tracking-[0.2em] text-neutral-500 uppercase dark:text-neutral-400">In this decision</p>
+          <ol class="mt-4 space-y-1 border-l border-neutral-200 dark:border-neutral-800">
+            <% @opinions.each do |opinion| %>
+              <li>
+                <a href="#<%= opinion.anchor %>" class="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-neutral-600 transition-colors duration-150 hover:border-accent-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:border-accent-400 dark:hover:text-white">
+                  <span class="block font-medium"><%= opinion.title %></span>
+                  <% if opinion.byline %><span class="block text-xs text-neutral-400"><%= opinion.byline %></span><% end %>
+                </a>
+              </li>
+            <% end %>
+          </ol>
+          <p class="mt-8 rounded-lg bg-neutral-50 p-3 text-xs leading-relaxed text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400">
+            Tip: click any sentence to open its discussion. Press <kbd class="rounded border border-neutral-300 bg-white px-1 font-sans dark:border-neutral-700 dark:bg-neutral-800">Esc</kbd> to close.
+          </p>
+        </div>
+      </nav>
 
-    <div class="mb-12 grid rounded-2xl border border-neutral-200 bg-white shadow-sm lg:grid-cols-[minmax(0,1fr)_22rem] dark:border-neutral-800 dark:bg-neutral-950">
-      <article class="opinion-text mx-auto w-full max-w-[42rem] px-5 py-10 sm:px-10" data-action="click->reader#select">
+      <article class="opinion-text mx-auto w-full max-w-[42rem]" data-action="click->reader#select">
         <% @opinions.each do |opinion| %>
           <% cache opinion do %>
           <section id="<%= opinion.anchor %>" data-kind="<%= opinion.kind %>">
@@ -94,8 +99,8 @@
 
       <aside data-reader-target="panel"
              class="fixed inset-x-0 bottom-0 z-40 max-h-[70vh] translate-y-full overflow-y-auto rounded-t-2xl border-t border-neutral-200 bg-white shadow-2xl transition-transform duration-300 ease-out data-[open]:translate-y-0
-                    lg:sticky lg:top-14 lg:z-auto lg:max-h-[calc(100vh-3.5rem)] lg:translate-y-0 lg:self-start lg:rounded-none lg:rounded-tr-2xl lg:border-t-0 lg:border-l lg:bg-neutral-50/60 lg:shadow-none
-                    dark:border-neutral-800 dark:bg-neutral-900 lg:dark:bg-neutral-900/40">
+                    lg:sticky lg:top-24 lg:z-auto lg:max-h-[calc(100vh-7rem)] lg:translate-y-0 lg:self-start lg:rounded-2xl lg:border lg:shadow-sm
+                    dark:border-neutral-800 dark:bg-neutral-900">
         <%= turbo_frame_tag "passage_panel", data: { reader_target: "frame" } do %>
           <%= render "comments/discussion", decision: @decision, comments: @recent_comments %>
         <% end %>
