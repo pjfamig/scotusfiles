@@ -1,6 +1,6 @@
 <% content_for :title, "Create an account" %>
 <% noindex! %>
-<%= auth_card title: "Join SCOTUSfiles", subtitle: "Comment on any sentence of any Supreme Court opinion." do %>
+<%= auth_card title: "Join SCOTUSfiles", subtitle: "Get Holding alerts and comment on any sentence of any Supreme Court opinion." do %>
   <%= form_with model: @user, url: registration_path, class: "space-y-5" do |form| %>
     <% if @user.errors.any? %>
       <div class="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-500/15 dark:text-red-200">

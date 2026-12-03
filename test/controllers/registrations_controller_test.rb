@@ -1,6 +1,13 @@
 require "test_helper"
 
 class RegistrationsControllerTest < ActionDispatch::IntegrationTest
+  test "prefills the email from the alerts signup box" do
+    get new_registration_path(email: "reader@example.com")
+
+    assert_response :success
+    assert_select "input[name='user[email_address]'][value='reader@example.com']"
+  end
+
   test "creates an account and signs in" do
     assert_difference -> { User.count } do
       post registration_path, params: { user: { name: "New Reader", email_address: "new@example.com", password: "password123", password_confirmation: "password123" } }
